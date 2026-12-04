@@ -1,0 +1,9 @@
+"""Original fictional passages with known facts for reproducible experiments."""
+DOCS = {
+ "Engineering handbook": ("engineering", "The fictional Atlas cooling system uses a titanium valve rated for 80 bar. Maintenance technicians inspect the valve every 90 days. The Orion pump runs at 1450 RPM and requires synthetic lubricant. A blocked filter increases pressure loss. For emergency shutdown, isolate the inlet and follow the site safety procedure."),
+ "Finance handbook": ("finance", "The fictional Atlas travel policy reimburses hotel stays up to 120 dollars per night. Employees submit receipts within 14 days. The annual training allowance is 600 dollars per employee. Invoices are approved by the finance manager before payment. The budget review takes place in September."),
+ "General handbook": ("general", "The fictional Atlas visitor center opens at 9 AM on weekdays. Visitors register at reception and receive a temporary badge. The library lends manuals for 21 days. The employee help desk is available during business hours. Emergency assembly points are posted beside the exit."),
+ "Engineering maintenance": ("engineering", "The Atlas valve inspection interval is 90 days. The maintenance log records pressure, temperature and inspection date. Preventive maintenance reduces unexpected breakdowns. Replace seals only with approved parts. The Orion pump speed is 1450 RPM."),
+ "Finance procurement": ("finance", "Purchase requests above 1000 dollars require a second approval. Suppliers submit invoices electronically. Travel receipts must arrive within 14 days. The accounts team reviews outstanding balances each Friday."),
+ "General onboarding": ("general", "New employees attend induction on Monday. The library lending period is 21 days. Visitor badges expire at the end of each day. The reception team issues building access cards after identity verification.")
+}

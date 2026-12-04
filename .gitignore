@@ -1,0 +1,18 @@
+# Local Python and IDE files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.idea/
+.vscode/
+# Private configuration and lab artifacts
+.env
+.env.*
+!.env.example
+/data/
+/models/
+/qdrant_storage/
+*.sqlite
+*.sqlite3
+*.log

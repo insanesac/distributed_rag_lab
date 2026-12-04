@@ -2,6 +2,17 @@
 
 A small, CPU-only workshop for learning how an application can route queries to **independent vector databases**. Start with the animated UI, then read the code. This is not a production RAG stack.
 
+## What the lab demonstrates
+
+- Token-aware PDF/text chunking and CPU MiniLM embeddings.
+- Independent Qdrant instances, configurable shard routing and parallel retrieval.
+- Duplicate ingestion, exact/ANN search, global ranking and an illustrative reranker.
+- Streaming backend events and a capacity calculator, with no claim of a measured 10M-vector deployment.
+
+![Distributed retrieval architecture](docs/architecture.svg)
+
+[Architecture notes](docs/ARCHITECTURE.md) · [Verification evidence](docs/VERIFICATION.md)
+
 ## Start in Docker (recommended)
 
 Install Docker Desktop on Windows with its WSL 2 backend and Linux containers, or Docker Engine with Compose v2 on Linux. Open PowerShell on Windows (or a terminal on Linux) in this project directory:

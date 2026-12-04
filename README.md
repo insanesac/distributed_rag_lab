@@ -44,7 +44,18 @@ This mode uses three **process-local memory stores and exact search**, with hash
 
 ### Build troubleshooting
 
-If pip reports `Temporary failure in name resolution`, Docker cannot resolve the package server. Verify internet connectivity and Docker Desktop DNS/proxy configuration. Do not make Linux host networking a requirement for the Windows setup. The first build requires internet access.
+If pip reports `Temporary failure in name resolution`, Docker cannot resolve the package server. Verify internet connectivity and Docker Desktop DNS/proxy configuration. The first build requires internet access. On Linux only, if host DNS works but the build network cannot resolve PyPI, try `LAB_BUILD_NETWORK=host docker compose build` followed by `docker compose up`. This changes build networking only; the application and databases still use the Compose network. On Windows, keep the default build network and check Docker Desktop DNS/proxy settings. If port 8000 is occupied, set `$env:LAB_PORT = "18780"` in PowerShell or `export LAB_PORT=18780` on Linux before starting, then open http://localhost:18780. Database dashboard ports can likewise be changed using `LAB_DB1_PORT`, `LAB_DB2_PORT`, `LAB_DB3_PORT`.
+
+If Linux Docker DNS also blocks the first MiniLM download, warm the model cache using the working host network (commands assume the default Compose project name):
+
+```bash
+LAB_BUILD_NETWORK=host docker compose build
+# Download into the same named volume used by the lab.
+docker run --rm --network host -e HF_HOME=/models/hf -e FASTEMBED_CACHE_PATH=/models/fastembed -v distributed_rag_lab_model-cache:/models distributed_rag_lab-lab:latest python -c 'from app.embedding import Embedder; Embedder("minilm").encode(["warmup"])'
+HF_HUB_OFFLINE=1 docker compose up --no-build
+```
+
+Use this workaround only on Linux with host DNS working. On Windows, the standard Docker Desktop command is preferred. Once the model has downloaded successfully, `$env:HF_HUB_OFFLINE = "1"` in PowerShell (or `export HF_HUB_OFFLINE=1` on Linux) allows cached model use. If using a different Compose project name, adjust the cache volume and image names accordingly. Hash mode remains a separate teaching fallback.
 
 ## First workshop (about 60–90 minutes)
 
